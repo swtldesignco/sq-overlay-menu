@@ -286,5 +286,6 @@ side. After the first tags exist, these can point at jsDelivr instead.
   are placed in the small column but were not styled or tested beyond the button.
 - Number size and secondary link size are CSS variable defaults, not Site Styles values.
   Squarespace has no setting for either.
-- The Varagon-style premium variant waits on the `varagon` cover preset.
+- The premium variant with a drifting image uses the `drift` cover preset. Its "Close"
+  label and circled close icon are not built.
 - The repo name is a working name.
