@@ -1,0 +1,42 @@
+/* ============================================================
+   NN. SQ-OVERLAY-MENU
+   Paste as its own numbered section in Design > Custom CSS.
+   Custom CSS runs through an old LESS engine, so calc() and
+   max() values that use var() are wrapped in ~"...".
+   ============================================================ */
+
+/* Wider small column, tighter gap */
+html.sq-om {
+  --sq-om-aside-width: 34%;
+  --sq-om-column-gap: 4vw;
+}
+
+/* Larger numbers, further from the link */
+html.sq-om {
+  --sq-om-number-size: ~"max(0.25em, 14px)";
+  --sq-om-number-gap: 2em;
+  --sq-om-number-opacity: 1;
+}
+
+/* Slower, wider stagger */
+html.sq-om {
+  --sq-om-stagger: 0.09s;
+  --sq-om-item-duration: 0.8s;
+}
+
+/* Heavier burger */
+html.sq-om {
+  --sq-om-burger-weight: 4px;
+  --sq-om-burger-gap: 11px;
+  --sq-om-burger-width: 36px;
+}
+
+/* Push style: how far the page slides down */
+html.sq-om {
+  --sq-om-push-distance: 45vh;
+}
+
+/* Small column text in the accent colour */
+html.sq-om .sq-om__contact {
+  color: ~"hsla(var(--accent-hsl), 1)";
+}
