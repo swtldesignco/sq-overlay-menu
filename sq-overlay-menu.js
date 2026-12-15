@@ -1,5 +1,5 @@
 /*!
- * sq-overlay-menu.js v1.0.0
+ * sq-overlay-menu.js v1.0.1
  * Layout and motion for the native Squarespace 7.1 overlay menu. SWTL Design.
  * github.com/swtldesignco/sq-overlay-menu
  *
@@ -24,7 +24,10 @@
     secondary: 0,       // how many links, counted from the end, move to the small column
     aside: '',          // CSS selector of a block to copy into the small column
     stagger: null,      // seconds between links. null = the CSS default (0.06)
-    escape: true        // Escape closes the menu
+    escape: true,       // Escape closes the menu
+    menuButton: 'auto'  // the header button's copy inside the menu.
+                        // auto: hidden while the header's own button is on screen.
+                        // true: always shown. false: always hidden.
   };
 
   var cfg = {};
@@ -150,7 +153,26 @@
     if (isOpen) { root.classList.add('sq-om-in'); }
   }
 
+  // Is the header's own button (Header > Button) visible right now?
+  function headerButtonShowing() {
+    var buttons = document.querySelectorAll('.header-actions-action--cta');
+    for (var i = 0; i < buttons.length; i++) {
+      var box = buttons[i].getBoundingClientRect();
+      if (buttons[i].offsetParent !== null && box.width > 0 && box.height > 0) { return true; }
+    }
+    return false;
+  }
+
+  // Squarespace adds a copy of the header button to the menu, for phones,
+  // where the header hides its own. At desktop that shows the button twice.
+  function placeMenuButton() {
+    var hide = cfg.menuButton === false ||
+      (cfg.menuButton !== true && headerButtonShowing());
+    root.classList.toggle('sq-om--hide-menu-button', hide);
+  }
+
   function onOpen() {
+    placeMenuButton();
     setExpanded(true);
     emit('open');
     clearTimeout(inTimer);
@@ -277,7 +299,7 @@
     document.addEventListener('keydown', onKeydown);
   }
 
-  cfg.version = '1.0.0';
+  cfg.version = '1.0.1';
   cfg.openMenu = open;
   cfg.closeMenu = close;
   cfg.refresh = function () { if (menu) { indexItems(); } };

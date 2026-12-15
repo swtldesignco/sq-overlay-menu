@@ -1,5 +1,5 @@
 /*!
- * sq-overlay-menu.css v1.0.0
+ * sq-overlay-menu.css v1.0.1
  * Layout and motion for the native Squarespace 7.1 overlay menu. SWTL Design.
  *
  * Every rule sits under a class the script adds to <html>.
@@ -96,6 +96,12 @@ html.sq-om .header-menu-nav-folder[data-folder="root"] .header-menu-actions {
 html.sq-om .header-menu-nav-folder[data-folder="root"] .header-menu-cta {
   grid-column: 2;
   grid-row: 3;
+}
+
+/* The header button's copy in the menu is hidden while the header's own
+   button is on screen (the menuButton setting). */
+html.sq-om--hide-menu-button .header-menu-cta {
+  display: none;
 }
 
 /* Only when the button sits in the menu's layout grid. Where Squarespace

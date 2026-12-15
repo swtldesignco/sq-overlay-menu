@@ -3,7 +3,7 @@
 Layout and motion for the **native Squarespace 7.1 overlay menu**, shown at desktop width
 as well as on mobile. Links still come from the Pages panel.
 Repo: <https://github.com/swtldesignco/sq-overlay-menu> · Version **1.0.0** · Status:
-**released (1.0.0, Dec 15, 2026). Installed on one client site.**
+**released (1.0.1, Dec 15, 2026). Installed on one client site.**
 
 SWTL Design.
 
@@ -102,6 +102,7 @@ Set on `window.sqOverlayMenu` above the script.
 | `aside` | `''` | CSS selector | A block to copy into the small column |
 | `stagger` | `null` (CSS default, 0.06s) | seconds | Delay between one link and the next |
 | `escape` | `true` | `true` `false` | Escape closes the menu |
+| `menuButton` | `'auto'` | `'auto'` `true` `false` | Squarespace puts a copy of the header button at the bottom of the menu, for phones. `auto` hides that copy while the header's own button is on screen, so it never shows twice. `true` always shows it, `false` always hides it. |
 
 ### Per-instance attributes
 
