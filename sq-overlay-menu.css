@@ -11,7 +11,7 @@
    1. Settings a site owner may tune (override in Custom CSS)
    ------------------------------------------------------------ */
 
-html.sq-om {
+:where(html.sq-om) {
   --sq-om-pad-x: var(--pagePadding, 4vw);
   --sq-om-pad-top: calc(var(--header-height, 100px) + 2vw);
   --sq-om-pad-bottom: 4vw;
@@ -98,7 +98,9 @@ html.sq-om .header-menu-nav-folder[data-folder="root"] .header-menu-cta {
   grid-row: 3;
 }
 
-html.sq-om .header-menu-cta a {
+/* Only when the button sits in the menu's layout grid. Where Squarespace
+   places it below the links instead, it keeps the site's own spacing. */
+html.sq-om .header-menu-nav-folder-content > .header-menu-cta a {
   margin: 1.5rem 0 0;
 }
 
@@ -309,7 +311,7 @@ html.sq-om--open-push body.header--menu-open #footer-sections {
 
 @media (min-width: 768px) and (max-width: 1024px) {
 
-  html.sq-om {
+  :where(html.sq-om) {
     --sq-om-column-gap: 4vw;
     --sq-om-aside-width: 32%;
     --sq-om-number-gap: 1.2em;
@@ -323,7 +325,7 @@ html.sq-om--open-push body.header--menu-open #footer-sections {
 
 @media (max-width: 767px) {
 
-  html.sq-om {
+  :where(html.sq-om) {
     --sq-om-pad-bottom: 8vw;
     --sq-om-number-gap: 1em;
     --sq-om-secondary-size: 1.125rem;

@@ -3,7 +3,7 @@
 Layout and motion for the **native Squarespace 7.1 overlay menu**, shown at desktop width
 as well as on mobile. Links still come from the Pages panel.
 Repo: <https://github.com/swtldesignco/sq-overlay-menu> · Version **1.0.0** · Status:
-**awaiting demo approval. Not yet on a Squarespace site.**
+**released (1.0.0, Dec 15, 2026). Installed on one client site.**
 
 SWTL Design.
 
@@ -63,7 +63,10 @@ Requires the **Core plan or higher** and Squarespace **7.1**.
 5. Save. Check the **live** site with `?noredirect`. Code injection does not run in the
    editor.
 
-`@1` follows the latest `1.x` tag. Never use `@latest`.
+`@1` follows the latest `1.x` tag. Never use `@latest`. A new `1.x` release reaches sites
+on `@1` within about 12 hours (jsDelivr's cache), and a browser can keep its old copy for
+up to a week: check changes in a private window. To test a change before it is released,
+point both links at a commit id instead of `@1`.
 
 ## Step 2: Usage (once per instance)
 
@@ -261,6 +264,7 @@ side. After the first tags exist, these can point at jsDelivr instead.
 
 | Problem | Fix |
 |---|---|
+| Nothing changes on the live site | The `@1` links return 404 until the repo has a `1.0.0` tag. After a release, test in a private window (cache). |
 | Nothing changes in the editor | Expected. Code injection does not run there. Check the live site |
 | Desktop still shows the inline navigation | The script did not load. Check the Footer script tag |
 | Menu opens but the links never appear | Should not happen (2.5 second safety net). Check the console for errors |
@@ -270,13 +274,18 @@ side. After the first tags exist, these can point at jsDelivr instead.
 
 ## Deployed on
 
-- None yet.
+| Site | Version | Notes |
+| --- | --- | --- |
+| Client site 1 | `@1` | `open: 'cover'` without sq-cover: the site's own menu animation (in its Custom CSS) runs behind the menu. The site also has its own menu guard script. |
 
 ## Open items
 
-- Not yet tested on a Squarespace site. Selectors were verified against live 7.1 sites,
-  and forcing the menu at desktop width was tested on one live demo site by adding the
-  same CSS. The full component has only run on the mock page, in Chromium.
+- Checked on a live client site at desktop, tablet and phone (menu opens, numbered
+  links, Escape closes, the site's own button keeps its spacing), in Chromium. Safari,
+  Firefox and real phones are unchecked.
+- On that site, its own menu guard script closes the menu when the window is widened
+  past the phone layout. With the menu shown at desktop that can close it on a resize.
+  Harmless, but worth knowing.
 - `push` moves `#page` and `#footer-sections` with a transform. While the menu is open,
   fixed and sticky elements inside the page move with it. Test before it ships.
 - Squarespace's CSS contains native "hamburger on desktop" header layouts
