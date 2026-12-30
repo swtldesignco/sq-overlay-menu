@@ -1,5 +1,5 @@
 /*!
- * sq-overlay-menu.js v1.0.1
+ * sq-overlay-menu.js v1.1.0
  * Layout and motion for the native Squarespace 7.1 overlay menu. SWTL Design.
  * github.com/swtldesignco/sq-overlay-menu
  *
@@ -171,8 +171,19 @@
     root.classList.toggle('sq-om--hide-menu-button', hide);
   }
 
+  // --sq-om-link-font, --sq-om-link-weight and --sq-om-link-size are optional.
+  // CSS alone cannot say "only if this variable is set", so mark the ones that are.
+  function markLinkFont() {
+    var styles = getComputedStyle(root);
+    ['font', 'weight', 'size'].forEach(function (name) {
+      var value = styles.getPropertyValue('--sq-om-link-' + name).trim();
+      root.classList.toggle('sq-om--link-' + name, value !== '');
+    });
+  }
+
   function onOpen() {
     placeMenuButton();
+    markLinkFont();
     setExpanded(true);
     emit('open');
     clearTimeout(inTimer);
@@ -287,6 +298,10 @@
       root.style.setProperty('--sq-om-stagger', parseFloat(cfg.stagger) + 's');
     }
 
+    markLinkFont();
+    // A value set inside a media query can come and go with the width.
+    window.addEventListener('resize', markLinkFont);
+
     setExpanded(false);
     isOpen = document.body.classList.contains('header--menu-open');
     if ('MutationObserver' in window) {
@@ -299,10 +314,10 @@
     document.addEventListener('keydown', onKeydown);
   }
 
-  cfg.version = '1.0.1';
+  cfg.version = '1.1.0';
   cfg.openMenu = open;
   cfg.closeMenu = close;
-  cfg.refresh = function () { if (menu) { indexItems(); } };
+  cfg.refresh = function () { if (menu) { indexItems(); markLinkFont(); } };
   window.sqOverlayMenu = cfg;
 
   if (document.readyState === 'loading') {

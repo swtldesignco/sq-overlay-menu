@@ -24,7 +24,8 @@ SWTL Design.
 - Optional two-line burger that turns into an X.
 - Escape closes the menu. Tab stays inside the open menu. The burger gets `aria-expanded`.
 - Font family and link size stay in Site Styles (Fonts → Site Navigation, and the header
-  editor's mobile menu settings). The component sets layout, spacing and motion.
+  editor's mobile menu settings), unless you set the link font variables in Part 2. The
+  component sets layout, spacing and motion.
 - When the script is absent (for example in the editor), the native header and menu are
   untouched.
 
@@ -144,6 +145,11 @@ Set these on `html.sq-om`.
 | `--sq-om-column-gap` | `6vw` | Gap between the links and the small column |
 | `--sq-om-aside-width` | `28%` | Width of the small column |
 | `--sq-om-link-space` | `0.12em` | Space above and below each link |
+| `--sq-om-link-font` | not set (Site Styles) | Font family of the main links and folder pages. The font must already load on the site |
+| `--sq-om-link-weight` | not set (Site Styles) | Weight of those links |
+| `--sq-om-link-size` | not set (Site Styles) | Size of those links, at every width. Use `clamp()` or a media query for a smaller phone size |
+| `--sq-om-number-font` | same as the links | Font family of the numbers |
+| `--sq-om-number-weight` | same as the links | Weight of the numbers |
 | `--sq-om-number-size` | `max(0.2em, 12px)` | Number size, relative to the link size |
 | `--sq-om-number-gap` | `1.6em` | Gap between number and link |
 | `--sq-om-number-opacity` | `0.6` | Number strength |
@@ -161,8 +167,21 @@ Set these on `html.sq-om`.
 
 Menu colours come from Site Styles (menu overlay background and link colour).
 
+**Link font and size.** Secondary links, "Back" and the contact block keep the Site Styles
+font. Example:
+
+```css
+html.sq-om {
+  --sq-om-link-font: "Your Font", serif;
+  --sq-om-link-weight: 500;
+  --sq-om-link-size: ~"clamp(2rem, 4vw, 4rem)";
+  --sq-om-number-font: ~"var(--site-navigation-font-font-family)";
+}
+```
+
 **Targeting.** `html.sq-om` (component active), `html.sq-om-in` (links shown),
 `html.sq-om--open-cover` / `--open-push` / `--open-fade`, `html.sq-om--numbers`,
+`html.sq-om--link-font` / `--link-weight` / `--link-size` (that variable is set),
 `html.sq-om-burger`, `.sq-om__aside` (small column), `.sq-om__contact` (copied block),
 `.sq-om__back-icon`.
 
@@ -232,7 +251,7 @@ link stagger. If that event does not arrive within 2.5 seconds the links show an
 |---|---|
 | `sqOverlayMenu.openMenu()` | Open the menu (clicks the native burger) |
 | `sqOverlayMenu.closeMenu()` | Close the menu and return focus to the burger |
-| `sqOverlayMenu.refresh()` | Re-number the stagger order after the menu markup changes |
+| `sqOverlayMenu.refresh()` | Re-number the stagger order after the menu markup changes, and re-read the link font variables |
 | `sqOverlayMenu.version` | Version string |
 
 ## Build

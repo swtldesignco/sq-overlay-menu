@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (unreleased)
+
+- New CSS variables for the menu links: `--sq-om-link-font`, `--sq-om-link-weight` and
+  `--sq-om-link-size`. Left unset, Site Styles stays in charge, as before.
+- New CSS variables for the numbers: `--sq-om-number-font` and `--sq-om-number-weight`.
+  Left unset, the numbers follow the links, as before.
+
 ## 1.0.1 (2026-12-15)
 
 - The header button no longer shows twice when the menu is open at desktop and tablet.

@@ -18,6 +18,20 @@ html.sq-om {
   --sq-om-number-opacity: 1;
 }
 
+/* Link font and size. Leave a line out to keep the Site Styles value.
+   The font must already load on the site. */
+html.sq-om {
+  --sq-om-link-font: "Your Font", serif;
+  --sq-om-link-weight: 500;
+  --sq-om-link-size: ~"clamp(2rem, 4vw, 4rem)";
+}
+
+/* Numbers in the Site Navigation font while the links use another */
+html.sq-om {
+  --sq-om-number-font: ~"var(--site-navigation-font-font-family)";
+  --sq-om-number-weight: ~"var(--site-navigation-font-font-weight)";
+}
+
 /* Slower, wider stagger */
 html.sq-om {
   --sq-om-stagger: 0.09s;

@@ -1,10 +1,11 @@
 /*!
- * sq-overlay-menu.css v1.0.1
+ * sq-overlay-menu.css v1.1.0
  * Layout and motion for the native Squarespace 7.1 overlay menu. SWTL Design.
  *
  * Every rule sits under a class the script adds to <html>.
  * Without the script the native header and menu are untouched.
- * Font family and link size stay in Site Styles.
+ * Font family and link size come from Site Styles unless a site sets
+ * --sq-om-link-font, --sq-om-link-weight or --sq-om-link-size.
  */
 
 /* ------------------------------------------------------------
@@ -110,7 +111,7 @@ html.sq-om .header-menu-nav-folder-content > .header-menu-cta a {
   margin: 1.5rem 0 0;
 }
 
-/* Links. Size and family come from Site Styles. Only spacing is set here. */
+/* Links. Size and family come from Site Styles, unless set below. */
 html.sq-om .header-menu-nav-item {
   padding-right: 0;
   padding-left: 0;
@@ -125,6 +126,25 @@ html.sq-om .header-menu-nav-item a {
 html.sq-om .header-menu-nav-item a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 6px;
+}
+
+/* Optional link font. These variables have no default. The script adds each
+   class only while its variable has a value, so an unset one leaves
+   Site Styles in charge. Main links and folder pages only: secondary links
+   and "Back" keep the Site Styles font. */
+html.sq-om--link-font .header-menu-nav-wrapper > .header-menu-nav-item > a,
+html.sq-om--link-font .header-menu-nav-folder-content > .header-menu-nav-item:not(.header-menu-controls) > a {
+  font-family: var(--sq-om-link-font);
+}
+
+html.sq-om--link-weight .header-menu-nav-wrapper > .header-menu-nav-item > a,
+html.sq-om--link-weight .header-menu-nav-folder-content > .header-menu-nav-item:not(.header-menu-controls) > a {
+  font-weight: var(--sq-om-link-weight);
+}
+
+html.sq-om--link-size .header-menu-nav-wrapper > .header-menu-nav-item > a,
+html.sq-om--link-size .header-menu-nav-folder-content > .header-menu-nav-item:not(.header-menu-controls) > a {
+  font-size: var(--sq-om-link-size);
 }
 
 /* ------------------------------------------------------------
@@ -149,7 +169,9 @@ html.sq-om--numbers .header-menu-nav-folder-content > .header-menu-nav-item:not(
   flex: 0 0 auto;
   min-width: 2em;
   margin-right: var(--sq-om-number-gap);
+  font-family: var(--sq-om-number-font, inherit);
   font-size: var(--sq-om-number-size);
+  font-weight: var(--sq-om-number-weight, inherit);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
   opacity: var(--sq-om-number-opacity);
