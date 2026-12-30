@@ -169,12 +169,17 @@ html.sq-om--numbers .header-menu-nav-folder-content > .header-menu-nav-item:not(
   flex: 0 0 auto;
   min-width: 2em;
   margin-right: var(--sq-om-number-gap);
-  font-family: var(--sq-om-number-font, inherit);
   font-size: var(--sq-om-number-size);
-  font-weight: var(--sq-om-number-weight, inherit);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
   opacity: var(--sq-om-number-opacity);
+}
+
+/* :where() keeps this weak, so a number font set directly in Custom CSS still wins. */
+:where(html.sq-om--numbers .header-menu-nav-wrapper > .header-menu-nav-item > a)::before,
+:where(html.sq-om--numbers .header-menu-nav-folder-content > .header-menu-nav-item:not(.header-menu-controls) > a)::before {
+  font-family: var(--sq-om-number-font, inherit);
+  font-weight: var(--sq-om-number-weight, inherit);
 }
 
 /* ------------------------------------------------------------
