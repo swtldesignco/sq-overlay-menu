@@ -153,6 +153,7 @@ Set these on `html.sq-om`.
 | `--sq-om-number-size` | `max(0.2em, 12px)` | Number size, relative to the link size |
 | `--sq-om-number-gap` | `1.6em` | Gap between number and link |
 | `--sq-om-number-opacity` | `0.6` | Number strength |
+| `--sq-om-number-align` | `baseline` | Where the number sits beside its link: `baseline`, `center` or `start` (top) |
 | `--sq-om-secondary-size` | `1.25rem` | Size of secondary links and "Back" |
 | `--sq-om-dim` | `0.4` | Opacity of the other links on hover |
 | `--sq-om-hover-shift` | `10px` | How far a link moves on hover |

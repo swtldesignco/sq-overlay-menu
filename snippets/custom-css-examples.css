@@ -32,6 +32,11 @@ html.sq-om {
   --sq-om-number-weight: ~"var(--site-navigation-font-font-weight)";
 }
 
+/* Numbers level with the middle of the link */
+html.sq-om {
+  --sq-om-number-align: center;
+}
+
 /* Slower, wider stagger */
 html.sq-om {
   --sq-om-stagger: 0.09s;

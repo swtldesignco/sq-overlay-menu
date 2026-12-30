@@ -6,6 +6,8 @@
   `--sq-om-link-size`. Left unset, Site Styles stays in charge, as before.
 - New CSS variables for the numbers: `--sq-om-number-font` and `--sq-om-number-weight`.
   Left unset, the numbers follow the links, as before.
+- New CSS variable `--sq-om-number-align` (`baseline` by default). `center` puts the
+  numbers level with the middle of the link.
 
 ## 1.0.1 (2026-12-15)
 

@@ -22,6 +22,7 @@
   --sq-om-number-size: max(0.2em, 12px);
   --sq-om-number-gap: 1.6em;
   --sq-om-number-opacity: 0.6;
+  --sq-om-number-align: baseline;
   --sq-om-secondary-size: 1.25rem;
   --sq-om-dim: 0.4;
   --sq-om-hover-shift: 10px;
@@ -175,9 +176,10 @@ html.sq-om--numbers .header-menu-nav-folder-content > .header-menu-nav-item:not(
   opacity: var(--sq-om-number-opacity);
 }
 
-/* :where() keeps this weak, so a number font set directly in Custom CSS still wins. */
+/* :where() keeps this weak, so a number style set directly in Custom CSS still wins. */
 :where(html.sq-om--numbers .header-menu-nav-wrapper > .header-menu-nav-item > a)::before,
 :where(html.sq-om--numbers .header-menu-nav-folder-content > .header-menu-nav-item:not(.header-menu-controls) > a)::before {
+  align-self: var(--sq-om-number-align);
   font-family: var(--sq-om-number-font, inherit);
   font-weight: var(--sq-om-number-weight, inherit);
 }
