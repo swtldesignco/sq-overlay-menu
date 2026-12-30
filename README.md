@@ -2,8 +2,8 @@
 
 Layout and motion for the **native Squarespace 7.1 overlay menu**, shown at desktop width
 as well as on mobile. Links still come from the Pages panel.
-Repo: <https://github.com/swtldesignco/sq-overlay-menu> · Version **1.0.0** · Status:
-**released (1.0.1, Dec 15, 2026). Installed on one client site.**
+Repo: <https://github.com/swtldesignco/sq-overlay-menu> · Version **1.1.0** · Status:
+**released (1.1.0, Dec 30, 2026). Installed on one client site.**
 
 SWTL Design.
 
